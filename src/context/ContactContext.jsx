@@ -1,0 +1,48 @@
+import { createContext, useState } from "react";
+
+
+
+
+
+
+export const ContactContext = createContext()
+
+
+export function ContactProvider({children}){
+    const [filter, setFilter] = useState("")
+    const [contacts, setContacts] = useState([
+  {
+    id: '1',
+    name: 'Іван Петренко',
+    number: '+380501112233',
+  },
+  {
+    id: '2',
+    name: 'Марія Коваленко',
+    number: '+380671234567',
+  },
+  {
+    id: '3',
+    name: 'Олег Шевченко',
+    number: '+380931234567',
+  },
+  {
+    id: '4',
+    name: 'Анна Мельник',
+    number: '+380991234567',
+  },
+  {
+    id: '5',
+    name: 'Андрій Бондаренко',
+    number: '+380631234567',
+  },
+])
+
+return (
+ <ContactContext.Provider value={{contacts, setContacts, filter, setFilter}}>
+
+    {children}
+ </ContactContext.Provider>
+)
+
+}
